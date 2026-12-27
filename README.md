@@ -1,7 +1,5 @@
 # Closed-Loop-DC-Motor-Speed-Regulator
 
-# Closed-Loop DC Motor Speed Regulator
-
 An interrupt-driven **PI (Proportional-Integral) closed-loop DC motor speed controller** built for the **Arduino Uno (ATmega328P)** and simulated in **Tinkercad Circuits**. The system measures rotational speed from a built-in DC Motor with Encoder (`416 RPM` max rating) via hardware interrupts on `INT0` (Pin 2), computes speed error at a fixed 10 Hz sample rate, and drives the motor through an **L293D H-bridge** using `analogWrite()` PWM to hold a target RPM set by a 10 kΩ potentiometer.
 
 ![Tinkercad Wiring Diagram](Closed-Loop%20DC%20Motor%20Speed%20Regulator.png)
