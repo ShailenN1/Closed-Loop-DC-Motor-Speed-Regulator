@@ -1,4 +1,4 @@
-# Closed-Loop-DC-Motor-Speed-Regulator
+# Closed-Loop DC Motor Speed Regulator
 
 An interrupt-driven **PI (Proportional-Integral) closed-loop DC motor speed controller** built for the **Arduino Uno (ATmega328P)** and simulated in **Tinkercad Circuits**. The system measures rotational speed from a built-in DC Motor with Encoder (`416 RPM` max rating) via hardware interrupts on `INT0` (Pin 2), computes speed error at a fixed 10 Hz sample rate, and drives the motor through an **L293D H-bridge** using `analogWrite()` PWM to hold a target RPM set by a 10 kΩ potentiometer.
 
@@ -44,7 +44,7 @@ An interrupt-driven **PI (Proportional-Integral) closed-loop DC motor speed cont
 
 1. **Pulse Counting (`INT0`):** Every falling edge increments a `volatile unsigned long pulseCount`.
 2. **RPM Calculation ($\Delta t = 0.1\text{ s}$):**
-   $$\text{RPM} = \frac{\text{pulses}}{\text{SLOTS\_PER\_REV}} \times \frac{60}{\Delta t}$$
+   $$\text{RPM} = \frac{\text{pulses}}{\text{SLOTS PER REV}} \times \frac{60}{\Delta t}$$
 3. **PI Control Law:**
    $$u(t) = K_p \cdot e(t) + K_i \sum e(t)\,\Delta t$$
    - Starting gains: `Kp = 0.08`, `Ki = 0.15`
@@ -58,7 +58,7 @@ An interrupt-driven **PI (Proportional-Integral) closed-loop DC motor speed cont
 - **Supply Voltage:** `9.00 V` (at `5.00 V`, the L293D voltage drop left the motor stalled at `~1 mA` idle current).
 - **Measured Running Load:** `9.00 V`, `345 mA`, `264 rpm` live shaft speed.
 - **Calibration:** Open the Serial Monitor at `115200` baud and adjust `SLOTS_PER_REV` until `Measured_RPM` matches the Tinkercad motor label:
-  $$\text{New SLOTS\_PER\_REV} = 140 \times \frac{\text{Serial Measured\_RPM}}{\text{Tinkercad Motor RPM}}$$
+  $$\text{New SLOTS PER REV} = 140 \times \frac{\text{Serial Measured RPM}}{\text{Tinkercad Motor RPM}}$$
 
 ---
 
